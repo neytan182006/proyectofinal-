@@ -1,0 +1,34 @@
+{
+  "info": {
+    "name": "Proyecto G3 - API Cursos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base", "value": "http://localhost:5000/api" },
+    { "key": "id", "value": "PEGAR_AQUI_EL_ID" }
+  ],
+  "item": [
+    { "name": "1. GET listar cursos", "request": { "method": "GET", "url": "{{base}}/cursos" } },
+    { "name": "2. GET buscar cursos", "request": { "method": "GET", "url": "{{base}}/cursos?buscar=redes" } },
+    {
+      "name": "3. POST agregar curso",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base}}/cursos",
+        "body": { "mode": "raw", "raw": "{\n  \"codigo\": \"SC-505\",\n  \"nombre\": \"Ingeniería de Software\",\n  \"descripcion\": \"Metodologías ágiles\",\n  \"profesor\": \"Laura Jiménez Mora\",\n  \"creditos\": 4,\n  \"cupo\": 30,\n  \"modalidad\": \"Presencial\"\n}" }
+      }
+    },
+    { "name": "4. GET curso por id", "request": { "method": "GET", "url": "{{base}}/cursos/{{id}}" } },
+    {
+      "name": "5. PUT actualizar curso",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base}}/cursos/{{id}}",
+        "body": { "mode": "raw", "raw": "{\n  \"cupo\": 40,\n  \"estado\": \"Cerrado\"\n}" }
+      }
+    },
+    { "name": "6. DELETE eliminar curso", "request": { "method": "DELETE", "url": "{{base}}/cursos/{{id}}" } }
+  ]
+}

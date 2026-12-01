@@ -1,0 +1,23 @@
+{
+  "name": "proyecto-g3-backend",
+  "version": "1.0.0",
+  "description": "Back-End del proyecto final SC-609 (Grupo 3): API REST con Node.js, Express y MongoDB",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "seed": "mongosh --file datos/crear_bd_colecciones.js"
+  },
+  "keywords": [],
+  "author": "Grupo 3",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^2.4.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
