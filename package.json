@@ -1,12 +1,12 @@
 {
   "name": "proyecto-g3-backend",
   "version": "1.0.0",
-  "description": "Back-End del proyecto final SC-609 (Grupo 3): API REST con Node.js, Express y MongoDB",
+  "description": "Back-End del proyecto final SC-609 (Grupo 3) Banco de Equipo Medico Solidario: API REST con Node.js, Express y MongoDB",
   "main": "src/app.js",
   "scripts": {
     "start": "node src/app.js",
     "dev": "nodemon src/app.js",
-    "seed": "mongosh --file datos/crear_bd_colecciones.js"
+    "seed": "mongosh --file datos/crear_bd_banco_medico.js"
   },
   "keywords": [],
   "author": "Grupo 3",

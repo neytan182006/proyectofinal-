@@ -1,6 +1,8 @@
-# Proyecto Final SC-609 — Grupo 3 · Back-End
+# Banco de Equipo Médico Solidario — Back-End
 
-API REST con **Node.js + Express + MongoDB (mongoose)**, misma estructura del laboratorio de la Unidad 5.
+Proyecto Final SC-609 Base de Datos NoSQL · Grupo 3
+
+API REST con **Node.js + Express + MongoDB (mongoose)**, con la misma estructura del laboratorio de la Unidad 5.
 
 ## Requisitos
 - Node.js
@@ -10,47 +12,66 @@ API REST con **Node.js + Express + MongoDB (mongoose)**, misma estructura del la
 ## Cómo correrlo
 ```bash
 npm install          # instala express, mongoose, body-parser, cors y nodemon
-npm run seed         # crea la BD ProyectoG3 con las 12 colecciones e índices
+npm run seed         # crea la BD BancoMedicoSolidario con las 12 colecciones e índices
 npm run dev          # levanta la API en http://localhost:5000
 ```
 
-## Endpoints
+## Endpoints (`/api/equipos`)
 | Método | Ruta | Qué hace |
 |---|---|---|
-| GET | `/api/cursos` | Listar todos |
-| GET | `/api/cursos?buscar=texto` | Buscar por nombre o código (`$regex`) |
-| GET | `/api/cursos/:id` | Obtener uno |
-| POST | `/api/cursos` | Agregar |
-| PUT | `/api/cursos/:id` | Actualizar |
-| DELETE | `/api/cursos/:id` | Eliminar |
+| GET | `/api/equipos` | Listar todos |
+| GET | `/api/equipos?buscar=silla` | Buscar por nombre o marca (`$regex`) |
+| GET | `/api/equipos?estado=Disponible&categoriaId=1` | Filtrar por estado y categoría (usa el índice compuesto) |
+| GET | `/api/equipos/reporte/disponibles` | Reporte de equipos disponibles por categoría (`$match`, `$group`, `$lookup`) |
+| GET | `/api/equipos/:id` | Obtener uno |
+| POST | `/api/equipos` | Agregar (el `_id` numérico se asigna solo) |
+| PUT | `/api/equipos/:id` | Actualizar |
+| DELETE | `/api/equipos/:id` | Eliminar |
 
-Ejemplo de body (POST/PUT):
+Ejemplo de body (POST):
 ```json
-{ "codigo": "SC-505", "nombre": "Ingeniería de Software", "descripcion": "Metodologías ágiles",
-  "profesor": "Laura Jiménez Mora", "creditos": 4, "cupo": 30, "modalidad": "Presencial" }
+{
+  "nombre": "Bastón de 4 puntas",
+  "categoriaId": 2,
+  "donanteId": 3,
+  "marca": "Drive Medical",
+  "caracteristicas": { "puntas": 4, "alturaRegulable": true },
+  "modalidad": "Prestamo"
+}
 ```
-`modalidad`: Presencial | Virtual | Híbrida — `estado`: Abierto | Cerrado.
+- `modalidad`: `Prestamo` | `Donacion`
+- `estado`: `Disponible` | `Prestado` | `En reparacion` | `Dado de baja`
+- `caracteristicas` es libre: cada tipo de equipo guarda sus propios atributos (esquema flexible).
 
-## Base de datos `ProyectoG3` (12 colecciones, 5 documentos c/u)
-Sedes, Carreras, Profesores, **Cursos**, Estudiantes, Aulas, Horarios, Matriculas, Evaluaciones, Calificaciones, Pagos, Usuarios.
+## Base de datos `BancoMedicoSolidario`
+12 colecciones del Avance 1, con 5 documentos cada una y `_id` numérico:
 
-Índices: `Cursos.codigo` (único), `Cursos.nombre`, `Estudiantes.carnet` (único), `Matriculas.{estudiante, cuatrimestre}` (compuesto).
+usuarios, beneficiarios, categorias, **equipos**, donaciones, solicitudes, prestamos, devoluciones, revisiones, mantenimientos, organizaciones, notificaciones.
+
+- **Embebido:** `direccion` y `contacto` en usuarios, beneficiarios y organizaciones.
+- **Referencial por `_id`:** equipos → categorias/usuarios; prestamos → solicitudes/beneficiarios/equipos/usuarios; etc.
+
+Índices:
+- `equipos.{categoriaId, estado}` (compuesto)
+- `equipos.nombre` (simple)
+- `usuarios.correo` (único)
+- `prestamos.estado` (simple)
 
 ## Estructura
 ```
 backend/
 ├── datos/
-│   ├── crear_bd_colecciones.js              # script mongosh (12 colecciones + índices)
-│   └── Proyecto_G3_Cursos.postman_collection.json
+│   ├── crear_bd_banco_medico.js                 # script mongosh (12 colecciones + índices)
+│   └── BancoMedico_Equipos.postman_collection.json
 ├── src/
 │   ├── config/db.js
-│   ├── models/Curso.js
-│   ├── services/cursoService.js
-│   ├── controllers/cursoController.js
-│   ├── routes/cursoRoutes.js
+│   ├── models/Equipo.js
+│   ├── services/equipoService.js
+│   ├── controllers/equipoController.js
+│   ├── routes/equipoRoutes.js
 │   └── app.js
 └── package.json
 ```
 
 ## Para el Front-End
-La API tiene `cors` activado, así que `index.html` puede consumirla directo con `fetch('http://localhost:5000/api/cursos')`.
+La API tiene `cors` activado, así que `index.html` puede consumirla directo con `fetch('http://localhost:5000/api/equipos')`.

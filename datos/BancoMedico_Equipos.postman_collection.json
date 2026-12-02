@@ -1,0 +1,36 @@
+{
+  "info": {
+    "name": "Banco Médico Solidario - API Equipos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base", "value": "http://localhost:5000/api" },
+    { "key": "id", "value": "6" }
+  ],
+  "item": [
+    { "name": "1. GET listar equipos", "request": { "method": "GET", "url": "{{base}}/equipos" } },
+    { "name": "2. GET buscar por nombre/marca", "request": { "method": "GET", "url": "{{base}}/equipos?buscar=silla" } },
+    { "name": "3. GET filtrar disponibles de una categoría", "request": { "method": "GET", "url": "{{base}}/equipos?estado=Disponible&categoriaId=1" } },
+    { "name": "4. GET reporte disponibles por categoría", "request": { "method": "GET", "url": "{{base}}/equipos/reporte/disponibles" } },
+    {
+      "name": "5. POST agregar equipo",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base}}/equipos",
+        "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Bastón de 4 puntas\",\n  \"categoriaId\": 2,\n  \"donanteId\": 3,\n  \"marca\": \"Drive Medical\",\n  \"caracteristicas\": { \"puntas\": 4, \"alturaRegulable\": true },\n  \"modalidad\": \"Prestamo\"\n}" }
+      }
+    },
+    { "name": "6. GET equipo por id", "request": { "method": "GET", "url": "{{base}}/equipos/{{id}}" } },
+    {
+      "name": "7. PUT actualizar equipo",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base}}/equipos/{{id}}",
+        "body": { "mode": "raw", "raw": "{\n  \"estado\": \"Prestado\"\n}" }
+      }
+    },
+    { "name": "8. DELETE eliminar equipo", "request": { "method": "DELETE", "url": "{{base}}/equipos/{{id}}" } }
+  ]
+}
