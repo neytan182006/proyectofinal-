@@ -1,4 +1,3 @@
-// src/app.js
 const express = require('express');
 const bodyParser = require('body-parser');
 const cors = require('cors');
@@ -7,14 +6,11 @@ const equipoRoutes = require('./routes/equipoRoutes');
 
 const app = express();
 
-// Conectar a la base de datos
 connectDB();
 
-// Middleware
-app.use(cors());              // permite que el Front-End (index.html) consuma la API
+app.use(cors());
 app.use(bodyParser.json());
 
-// Rutas
 app.use('/api', equipoRoutes);
 
 const PORT = process.env.PORT || 5000;

@@ -1,9 +1,7 @@
-// src/services/equipoService.js
 const Equipo = require('../models/Equipo');
 
 class EquipoService {
 
-  // Listar todos. Filtros opcionales: buscar (nombre o marca con $regex), estado y categoriaId
   async getEquipos({ buscar, estado, categoriaId }) {
     const filtro = {};
     if (buscar) {
@@ -21,7 +19,6 @@ class EquipoService {
     return await Equipo.findById(Number(id));
   }
 
-  // El _id es numérico: se calcula el siguiente a partir del mayor existente
   async createEquipo(data) {
     const ultimo = await Equipo.findOne().sort({ _id: -1 });
     const equipo = new Equipo({ ...data, _id: ultimo ? ultimo._id + 1 : 1 });
@@ -30,7 +27,7 @@ class EquipoService {
   }
 
   async updateEquipo(id, data) {
-    delete data._id; // el _id no se modifica
+    delete data._id;
     return await Equipo.findByIdAndUpdate(Number(id), data, { new: true, runValidators: true });
   }
 
@@ -38,7 +35,6 @@ class EquipoService {
     return await Equipo.findByIdAndDelete(Number(id));
   }
 
-  // Reporte con agregación: equipos disponibles por categoría ($match + $group + $lookup)
   async disponiblesPorCategoria() {
     return await Equipo.aggregate([
       { $match: { estado: 'Disponible' } },

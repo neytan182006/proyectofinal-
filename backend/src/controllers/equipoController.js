@@ -1,4 +1,3 @@
-// src/controllers/equipoController.js
 const equipoService = require('../services/equipoService');
 
 class EquipoController {
