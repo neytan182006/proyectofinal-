@@ -7,6 +7,8 @@
     --borde: #dce7e7;
     --borde-control: #b9cccc;
     --rojo: #a52837;
+    --bs-body-color: var(--texto);
+    --bs-border-color: var(--borde);
 }
 
 * {
@@ -31,8 +33,9 @@ body {
     font-size: 18px;
 }
 
-main {
+main.container {
     width: min(1100px, calc(100% - 40px));
+    max-width: 1100px;
     margin: 30px auto;
 }
 
@@ -40,6 +43,7 @@ h1,
 h2 {
     margin: 0;
     line-height: 1.2;
+    font-weight: 700;
 }
 
 h2 {
@@ -68,10 +72,10 @@ h2 {
 }
 
 .resumen {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-    margin: 20px 0;
+    --bs-gutter-x: 12px;
+    --bs-gutter-y: 12px;
+    margin-top: 8px;
+    margin-bottom: 20px;
 }
 
 .tarjeta,
@@ -112,10 +116,8 @@ h2 {
 }
 
 .filtros {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 16px;
+    margin-top: 0;
+    margin-bottom: 8px;
 }
 
 .filtros label {
@@ -127,14 +129,13 @@ label {
     font-weight: 600;
 }
 
-input,
-select,
-textarea {
+.form-control,
+.form-select {
     min-width: 0;
     padding: 9px 12px;
     border: 1px solid var(--borde-control);
     border-radius: 8px;
-    background: white;
+    background-color: white;
     color: inherit;
     font: inherit;
 }
@@ -143,6 +144,10 @@ textarea {
     width: 100%;
     resize: vertical;
     font-family: ui-monospace, Consolas, monospace;
+}
+
+.form-select {
+    padding-right: 36px;
 }
 
 .tabla-contenedor {
@@ -157,13 +162,12 @@ table {
     border-collapse: collapse;
 }
 
-th,
-td {
+.table > :not(caption) > * > * {
     padding: 12px 16px;
     text-align: left;
 }
 
-th {
+.table > thead > tr > th {
     background: #e4f3ef;
 }
 
@@ -172,11 +176,27 @@ td {
     overflow-wrap: anywhere;
 }
 
-tbody tr:hover {
-    background: #f4faf8;
+.table {
+    --bs-table-color: var(--texto);
+    --bs-table-border-color: var(--borde);
+    --bs-table-hover-bg: #f4faf8;
+    --bs-table-hover-color: var(--texto);
 }
 
-button {
+.btn {
+    --bs-btn-color: var(--verde);
+    --bs-btn-bg: white;
+    --bs-btn-border-color: var(--borde-control);
+    --bs-btn-hover-color: var(--verde);
+    --bs-btn-hover-bg: #f0f8f6;
+    --bs-btn-hover-border-color: var(--verde);
+    --bs-btn-active-color: var(--verde);
+    --bs-btn-active-bg: #e4f3ef;
+    --bs-btn-active-border-color: var(--verde);
+    --bs-btn-disabled-color: var(--verde);
+    --bs-btn-disabled-bg: white;
+    --bs-btn-disabled-border-color: var(--borde-control);
+    --bs-btn-focus-shadow-rgb: 9, 106, 96;
     padding: 7px 12px;
     border: 1px solid var(--borde-control);
     border-radius: 8px;
@@ -196,6 +216,10 @@ button:disabled {
 }
 
 .boton-principal {
+    --bs-btn-active-bg: #07574e;
+    --bs-btn-active-color: white;
+    --bs-btn-disabled-bg: var(--verde);
+    --bs-btn-disabled-color: white;
     padding: 9px 14px;
     border-color: var(--verde);
     background: var(--verde);
@@ -228,10 +252,15 @@ button:disabled {
 }
 
 .acciones-equipo .boton-eliminar {
+    --bs-btn-hover-color: var(--rojo);
+    --bs-btn-hover-border-color: var(--rojo);
+    --bs-btn-hover-bg: #fff0f1;
     color: var(--rojo);
 }
 
 .estado-equipo {
+    color: var(--texto);
+    line-height: 1.5;
     display: inline-block;
     padding: 3px 9px;
     border-radius: 20px;
@@ -256,35 +285,50 @@ button:disabled {
     color: #754600;
 }
 
-dialog {
-    width: min(480px, calc(100% - 32px));
-    max-height: calc(100% - 32px);
-    padding: 24px;
-    overflow-y: auto;
+.modal {
+    --bs-modal-width: 480px;
+    --bs-modal-margin: 16px;
+    --bs-modal-padding: 24px;
+    --bs-modal-header-padding: 24px 24px 12px;
+}
+
+.modal-content {
     border: 1px solid var(--borde);
     border-radius: 14px;
     background: white;
     color: var(--texto);
 }
 
-dialog::backdrop {
-    background: #15303999;
+.modal-backdrop {
+    --bs-backdrop-bg: #153039;
+    --bs-backdrop-opacity: 0.6;
 }
 
-dialog h2 {
-    margin-bottom: 12px;
+.modal-header,
+.modal-footer {
+    border: 0;
 }
 
-#form-equipo {
+#form-equipo .modal-body {
     display: grid;
     gap: 8px;
+}
+
+#form-equipo .form-label {
+    margin-bottom: 0;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 0.25rem rgb(9 106 96 / 18%);
 }
 
 .acciones-registro {
     display: flex;
     justify-content: flex-end;
     gap: 8px;
-    margin-top: 12px;
+    padding: 0 24px 24px;
 }
 
 .error {
@@ -343,21 +387,16 @@ dialog h2 {
 }
 
 @media (max-width: 650px) {
-    main {
+    main.container {
         width: calc(100% - 24px);
         margin: 18px auto;
-    }
-
-    .resumen {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .panel {
         padding: 14px;
     }
 
-    th,
-    td {
+    .table > :not(caption) > * > * {
         padding: 8px 10px;
     }
 }

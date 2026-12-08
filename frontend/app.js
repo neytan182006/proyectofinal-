@@ -25,6 +25,10 @@ const cancelar = document.getElementById('cancelar-registro');
 const abrirRegistro = document.getElementById('abrir-registro');
 
 const detalle = document.getElementById('detalle-equipo');
+const modalRegistro = new bootstrap.Modal(registro);
+const modalDetalle = new bootstrap.Modal(detalle);
+let origenRegistro = null;
+let origenDetalle = null;
 const mensajeDetalle = document.getElementById('mensaje-detalle');
 const datosDetalle = document.getElementById('datos-detalle');
 
@@ -70,6 +74,7 @@ function actualizarResumen() {
 function crearBotonAccion(texto, nombreEquipo, accion) {
     const boton = document.createElement('button');
     boton.type = 'button';
+    boton.className = 'btn btn-outline-primary btn-sm';
     boton.textContent = texto;
     boton.setAttribute('aria-label', `${texto} ${nombreEquipo}`);
     boton.addEventListener('click', () => accion(boton));
@@ -102,7 +107,7 @@ function mostrarEquipos() {
             etiquetasModalidad[equipo.modalidad] ?? equipo.modalidad;
 
         const distintivoEstado = document.createElement('span');
-        distintivoEstado.className = 'estado-equipo';
+        distintivoEstado.className = 'badge estado-equipo';
         distintivoEstado.dataset.estado = equipo.estado;
         distintivoEstado.textContent =
             etiquetasEstado[equipo.estado] ?? equipo.estado;
@@ -118,6 +123,7 @@ function mostrarEquipos() {
             eliminarEquipo(equipo, boton);
         });
         eliminar.classList.add('boton-eliminar');
+        eliminar.classList.replace('btn-outline-primary', 'btn-outline-danger');
 
         const acciones = fila.insertCell();
         acciones.className = 'acciones-equipo';
@@ -178,7 +184,8 @@ function abrirFormulario(equipo = null) {
             JSON.stringify(equipo.caracteristicas ?? {}, null, 2);
     }
 
-    registro.showModal();
+    origenRegistro = document.activeElement;
+    modalRegistro.show();
 }
 
 function leerCaracteristicas(texto) {
@@ -242,7 +249,8 @@ async function guardarEquipo(evento) {
             body: JSON.stringify(equipo)
         });
 
-        registro.close();
+        guardar.disabled = false;
+        modalRegistro.hide();
         await Promise.all([cargarEquipos(), cargarReporte()]);
     } catch (error) {
         mostrarMensaje(
@@ -295,7 +303,8 @@ async function verEquipo(id) {
 
     datosDetalle.replaceChildren();
     mostrarMensaje(mensajeDetalle, 'Cargando detalle…');
-    detalle.showModal();
+    origenDetalle = document.activeElement;
+    modalDetalle.show();
 
     try {
         const respuesta = await solicitarEquipos(`/${encodeURIComponent(id)}`, {
@@ -377,16 +386,28 @@ async function cargarReporte() {
 buscar.addEventListener('input', mostrarEquipos);
 estado.addEventListener('change', mostrarEquipos);
 abrirRegistro.addEventListener('click', () => abrirFormulario());
-cancelar.addEventListener('click', () => registro.close());
+cancelar.addEventListener('click', () => modalRegistro.hide());
 formulario.addEventListener('submit', guardarEquipo);
 botonReporte.addEventListener('click', cargarReporte);
 
-registro.addEventListener('cancel', evento => {
+registro.addEventListener('hide.bs.modal', evento => {
     if (guardar.disabled) evento.preventDefault();
 });
 
-detalle.addEventListener('close', () => {
-    if (!detalle.open) consultaDetalle?.abort();
+registro.addEventListener('shown.bs.modal', () => {
+    formulario.elements.namedItem('nombre').focus();
+});
+
+registro.addEventListener('hidden.bs.modal', () => {
+    (origenRegistro?.isConnected ? origenRegistro : abrirRegistro).focus();
+});
+
+detalle.addEventListener('hide.bs.modal', () => {
+    consultaDetalle?.abort();
+});
+
+detalle.addEventListener('hidden.bs.modal', () => {
+    (origenDetalle?.isConnected ? origenDetalle : abrirRegistro).focus();
 });
 
 cargarEquipos();

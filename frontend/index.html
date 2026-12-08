@@ -5,7 +5,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Inventario | Banco Médico Solidario</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
     <script src="app.js" defer></script>
 </head>
 
@@ -14,48 +16,48 @@
         <strong>Banco Médico Solidario</strong>
     </header>
 
-    <main>
+    <main class="container px-0">
         <section class="hero">
             <div>
                 <h1>Inventario de equipos</h1>
                 <p>Administrá el equipo médico disponible para préstamo y donación.</p>
             </div>
-            <button type="button" id="abrir-registro" class="boton-principal">
+            <button type="button" id="abrir-registro" class="btn btn-primary boton-principal">
                 ＋ Registrar equipo
             </button>
         </section>
 
-        <section class="resumen" aria-label="Resumen del inventario">
-            <div class="tarjeta">
+        <section class="resumen row g-3" aria-label="Resumen del inventario">
+            <div class="col-6 col-md-3"><div class="tarjeta card h-100">
                 <span>Total de equipos</span>
                 <strong id="total-equipos">—</strong>
-            </div>
-            <div class="tarjeta">
+            </div></div>
+            <div class="col-6 col-md-3"><div class="tarjeta card h-100">
                 <span>Disponibles</span>
                 <strong id="total-disponibles">—</strong>
-            </div>
-            <div class="tarjeta">
+            </div></div>
+            <div class="col-6 col-md-3"><div class="tarjeta card h-100">
                 <span>Prestados</span>
                 <strong id="total-prestados">—</strong>
-            </div>
-            <div class="tarjeta">
+            </div></div>
+            <div class="col-6 col-md-3"><div class="tarjeta card h-100">
                 <span>En reparación</span>
                 <strong id="total-reparacion">—</strong>
-            </div>
+            </div></div>
         </section>
 
         <section class="panel" aria-labelledby="titulo-catalogo">
             <h2 id="titulo-catalogo">Catálogo de equipos</h2>
 
-            <div class="filtros">
-                <label for="buscar">
+            <div class="filtros row g-3">
+                <label for="buscar" class="form-label col-12 col-sm-6 col-lg-4">
                     Buscar equipo
-                    <input id="buscar" type="search" placeholder="Nombre o marca">
+                    <input id="buscar" class="form-control" type="search" placeholder="Nombre o marca">
                 </label>
 
-                <label for="estado">
+                <label for="estado" class="form-label col-12 col-sm-6 col-lg-3">
                     Estado
-                    <select id="estado">
+                    <select id="estado" class="form-select">
                         <option value="">Todos</option>
                         <option value="Disponible">Disponible</option>
                         <option value="Prestado">Prestado</option>
@@ -67,8 +69,8 @@
 
             <p id="mensaje" role="status">Cargando equipos…</p>
 
-            <div class="tabla-contenedor">
-                <table>
+            <div class="tabla-contenedor table-responsive">
+                <table class="table table-hover align-middle mb-0">
                     <thead>
                         <tr>
                             <th scope="col">Equipo</th>
@@ -86,25 +88,29 @@
         <section class="panel reporte" aria-labelledby="titulo-reporte">
             <div class="panel-encabezado">
                 <h2 id="titulo-reporte">Disponibilidad por categoría</h2>
-                <button type="button" id="actualizar-reporte">Actualizar reporte</button>
+                <button type="button" id="actualizar-reporte" class="btn btn-outline-primary">Actualizar reporte</button>
             </div>
             <p id="mensaje-reporte" role="status" hidden></p>
             <ul id="resultados-reporte"></ul>
         </section>
     </main>
 
-    <dialog id="registro" aria-labelledby="titulo-registro">
-        <form id="form-equipo">
-            <h2 id="titulo-registro">Registrar equipo</h2>
+    <div id="registro" class="modal" tabindex="-1" aria-labelledby="titulo-registro" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <form id="form-equipo" class="modal-content">
+          <div class="modal-header">
+            <h2 id="titulo-registro" class="modal-title">Registrar equipo</h2>
+          </div>
+          <div class="modal-body">
 
-            <label for="nombre-equipo">Nombre del equipo</label>
-            <input id="nombre-equipo" name="nombre" required>
+            <label for="nombre-equipo" class="form-label">Nombre del equipo</label>
+            <input id="nombre-equipo" class="form-control" name="nombre" required>
 
-            <label for="marca-equipo">Marca</label>
-            <input id="marca-equipo" name="marca">
+            <label for="marca-equipo" class="form-label">Marca</label>
+            <input id="marca-equipo" class="form-control" name="marca">
 
-            <label for="categoria-equipo">Categoría</label>
-            <select id="categoria-equipo" name="categoriaId" required>
+            <label for="categoria-equipo" class="form-label">Categoría</label>
+            <select id="categoria-equipo" class="form-select" name="categoriaId" required>
                 <option value="">Seleccioná una categoría</option>
                 <option value="1">Sillas de ruedas</option>
                 <option value="2">Muletas y bastones</option>
@@ -113,49 +119,59 @@
                 <option value="5">Otros equipos ortopédicos</option>
             </select>
 
-            <label for="modalidad-equipo">Modalidad</label>
-            <select id="modalidad-equipo" name="modalidad" required>
+            <label for="modalidad-equipo" class="form-label">Modalidad</label>
+            <select id="modalidad-equipo" class="form-select" name="modalidad" required>
                 <option value="Prestamo">Préstamo</option>
                 <option value="Donacion">Donación</option>
             </select>
 
-            <label for="estado-equipo">Estado del equipo</label>
-            <select id="estado-equipo" name="estado" required>
+            <label for="estado-equipo" class="form-label">Estado del equipo</label>
+            <select id="estado-equipo" class="form-select" name="estado" required>
                 <option value="Disponible">Disponible</option>
                 <option value="Prestado">Prestado</option>
                 <option value="En reparacion">En reparación</option>
                 <option value="Dado de baja">Dado de baja</option>
             </select>
 
-            <label for="caracteristicas-equipo">Características (opcional)</label>
-            <textarea id="caracteristicas-equipo" name="caracteristicas" rows="4"
+            <label for="caracteristicas-equipo" class="form-label">Características (opcional)</label>
+            <textarea id="caracteristicas-equipo" class="form-control" name="caracteristicas" rows="4"
                 placeholder='{"material": "Aluminio", "plegable": true}'
                 aria-describedby="ayuda-caracteristicas"></textarea>
-            <small id="ayuda-caracteristicas">
+            <small id="ayuda-caracteristicas" class="form-text">
                 Escribí un objeto JSON con comillas dobles. Si dejás el campo vacío,
                 el equipo se guardará sin características.
             </small>
 
             <p id="error-registro" class="error" role="alert" hidden></p>
 
-            <div class="acciones-registro">
-                <button type="button" id="cancelar-registro">Cancelar</button>
-                <button type="submit" id="guardar-equipo" class="boton-principal">
+          </div>
+            <div class="acciones-registro modal-footer">
+                <button type="button" id="cancelar-registro" class="btn btn-outline-primary">Cancelar</button>
+                <button type="submit" id="guardar-equipo" class="btn btn-primary boton-principal">
                     Guardar equipo
                 </button>
             </div>
         </form>
-    </dialog>
+      </div>
+    </div>
 
-    <dialog id="detalle-equipo" aria-labelledby="titulo-detalle">
-        <h2 id="titulo-detalle">Detalle del equipo</h2>
+    <div id="detalle-equipo" class="modal" tabindex="-1" aria-labelledby="titulo-detalle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+       <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="titulo-detalle" class="modal-title">Detalle del equipo</h2>
+        </div>
+        <div class="modal-body">
         <p id="mensaje-detalle" role="status" hidden></p>
         <dl id="datos-detalle"></dl>
 
-        <form method="dialog" class="acciones-registro">
-            <button type="submit">Cerrar</button>
-        </form>
-    </dialog>
+        </div>
+        <div class="acciones-registro modal-footer">
+            <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+       </div>
+      </div>
+    </div>
 </body>
 
 </html>
